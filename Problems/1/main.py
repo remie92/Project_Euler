@@ -1,7 +1,7 @@
 #All numbers that are multiples of 3 or 5.
 
 #Find the sym of all the multiples of 3 or 5 below 1000
-numbers_to_check_below=100000
+numbers_to_check_below=1000
 
 sum=0
 
