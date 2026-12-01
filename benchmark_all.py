@@ -25,20 +25,10 @@ for problem_folder in problem_folder_path.iterdir():
     for problem_file in subpath.iterdir():
         filenames+=[problem_file.name]
         extensions+=[problem_file.name.split(".")[1]]
-    command_to_run=None
-    program_type=""
+
     if ("exe" in extensions):
         print("Running compiled C!")
         command_to_run=[str(subpath / "main.exe")]
-        program_type="C"
-    elif ("py" in extensions):
-        print("Running python!")
-        command_to_run=["python", str(subpath / "main.py")]
-        program_type="Python"
-    else:
-        print("NO RUNNABLE FILE FOUND")
-        print(filenames)
-    if (command_to_run):
         starting_time = perf_counter()
         result = subprocess.run(command_to_run, capture_output=True, text=True)
         elapsed_millis = (perf_counter() - starting_time) * 1000
@@ -46,10 +36,38 @@ for problem_folder in problem_folder_path.iterdir():
         value=output.split(" ")[1]
 
         data["Problem ID"].append(problem_index)
-        data["Program Type"].append(program_type)
+        data["Program Type"].append("C")
         data["Answer"].append(value)
         data["Time (millis)"].append(elapsed_millis)
-        print(output)
+        print("C:",output)
+    if ("py" in extensions):
+        print("Running python!")
+        command_to_run=["python", str(subpath / "main.py")]
+        starting_time = perf_counter()
+        result = subprocess.run(command_to_run, capture_output=True, text=True)
+        elapsed_millis = (perf_counter() - starting_time) * 1000
+        output = result.stdout.strip()
+        value=output.split(" ")[1]
+
+        data["Problem ID"].append(problem_index)
+        data["Program Type"].append("Python")
+        data["Answer"].append(value)
+        data["Time (millis)"].append(elapsed_millis)
+        print("Python:",output)
+        if ("lua" in extensions):
+            print("Running lua!")
+            command_to_run=["lua", str(subpath / "main.lua")]
+            starting_time = perf_counter()
+            result = subprocess.run(command_to_run, capture_output=True, text=True)
+            elapsed_millis = (perf_counter() - starting_time) * 1000
+            output = result.stdout.strip()
+            value=output.split(" ")[1]
+    
+            data["Problem ID"].append(problem_index)
+            data["Program Type"].append("Lua")
+            data["Answer"].append(value)
+            data["Time (millis)"].append(elapsed_millis)
+            print("Lua:",output)
         
     print()
 
