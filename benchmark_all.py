@@ -68,6 +68,31 @@ for problem_folder in problem_folder_path.iterdir():
             data["Answer"].append(value)
             data["Time (millis)"].append(elapsed_millis)
             print("Lua:",output)
+        if ("f90" in extensions):
+            print("Running fortran90!")
+            command_to_run = [
+                "wsl",
+                "--",
+                "bash",
+                "-lc",
+                "cd /mnt/c/Users/chris/Documents/project/Project_Euler/Problems/"+str(problem_index)+" && x86_64-w64-mingw32-gfortran -static main.f90  -o fortran_benchmark.exe",
+            ]
+            subprocess.run(command_to_run, capture_output=False, text=True)
+            command_to_run=[str(subpath / "fortran_benchmark")]
+            starting_time = perf_counter()
+            result=subprocess.run(command_to_run, capture_output=True, text=True)
+            elapsed_millis = (perf_counter() - starting_time) * 1000
+            output = result.stdout.strip()
+            value=output.split(" ")[1]
+
+            command_to_run = ["cmd", "/c", "del", "/f", "/q", str(subpath / "fortran_benchmark.exe")]
+            subprocess.run(command_to_run, capture_output=False, text=True)
+    
+            data["Problem ID"].append(problem_index)
+            data["Program Type"].append("Fortran")
+            data["Answer"].append(value)
+            data["Time (millis)"].append(elapsed_millis)
+            print("Fortran:",output)
         
     print()
 
